@@ -1,58 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16a34a">
-<title>Meu Pix Leme 3D</title>
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
-    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:linear-gradient(145deg,#f0fdf4,#f8fafc);color:#17221b}
-  main{width:min(100%,420px);background:#fff;border:1px solid #dcfce7;border-radius:24px;
-    padding:28px;box-shadow:0 18px 50px rgba(22,101,52,.10);text-align:center}
-  .mark{width:58px;height:58px;border-radius:18px;background:#16a34a;color:white;
-    display:grid;place-items:center;margin:0 auto 18px;font-size:28px;font-weight:800}
-  h1{font-size:25px;margin:0 0 8px}
-  p{color:#64748b;line-height:1.5;margin:0 0 22px}
-  .label{font-size:12px;letter-spacing:.08em;font-weight:700;color:#64748b;text-align:left;margin-bottom:8px}
-  .key{padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;
-    font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;text-align:left}
-  button{width:100%;margin-top:14px;border:0;border-radius:14px;padding:16px;
-    background:#16a34a;color:#fff;font-size:16px;font-weight:750;cursor:pointer}
-  button:active{transform:scale(.99)}
-  #status{min-height:22px;margin:12px 0 0;color:#15803d;font-size:14px;font-weight:650}
-  footer{margin-top:22px;color:#94a3b8;font-size:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#128C55">
+  <title>Meu Pix Leme 3D</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background: #f3f7f4; color: #183329;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main {
+      width: 100%; max-width: 430px; padding: 30px 24px;
+      background: #fff; border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(20, 70, 45, .10);
+      text-align: center;
+    }
+    .logo {
+      width: 58px; height: 58px; margin: 0 auto 16px;
+      display: grid; place-items: center; border-radius: 18px;
+      background: #e7f5ed; color: #128C55; font-size: 29px;
+    }
+    h1 { margin: 0 0 10px; font-size: 27px; }
+    .intro { margin: 0 0 26px; color: #61736a; line-height: 1.5; }
+    .item {
+      margin-top: 16px; padding: 18px; border: 1px solid #e2ebe5;
+      border-radius: 16px; text-align: left;
+    }
+    .label {
+      margin: 0 0 9px; color: #61736a; font-size: 12px;
+      font-weight: 700; letter-spacing: .07em;
+    }
+    .value {
+      overflow-wrap: anywhere; margin: 0 0 15px;
+      font-size: 14px; line-height: 1.5; color: #203c30;
+    }
+    button {
+      width: 100%; border: 0; border-radius: 11px; padding: 15px 12px;
+      background: #128C55; color: white; font-size: 14px;
+      font-weight: 800; letter-spacing: .02em; cursor: pointer;
+    }
+    button:active { transform: scale(.99); }
+    .secondary { background: #173f30; }
+    .notice { min-height: 20px; margin: 10px 0 0; color: #128C55; font-size: 13px; }
+    .foot { margin: 22px 0 0; color: #718078; font-size: 12px; line-height: 1.5; }
+  </style>
 </head>
 <body>
-<main>
-  <div class="mark">₽</div>
-  <h1>Meu Pix Leme 3D</h1>
-  <p>Copie a chave Pix abaixo e cole no aplicativo do seu banco para realizar o pagamento.</p>
-  <div class="label">CHAVE PIX ALEATÓRIA</div>
-  <div class="key" id="pixkey">072cca72-a25a-4677-b077-019d58b83b11</div>
-  <button id="copy">COPIAR CHAVE PIX</button>
-  <div id="status" role="status" aria-live="polite"></div>
-  <footer>Confira o nome do destinatário no seu banco antes de confirmar o pagamento.</footer>
-</main>
-<script>
-const key = document.getElementById('pixkey').textContent.trim();
-document.getElementById('copy').addEventListener('click', async () => {
-  const status = document.getElementById('status');
-  try {
-    await navigator.clipboard.writeText(key);
-    status.textContent = 'Chave Pix copiada!';
-  } catch (e) {
-    const area = document.createElement('textarea');
-    area.value = key; area.setAttribute('readonly','');
-    area.style.position='fixed'; area.style.opacity='0';
-    document.body.appendChild(area); area.select();
-    const ok = document.execCommand('copy'); area.remove();
-    status.textContent = ok ? 'Chave Pix copiada!' : 'Selecione e copie a chave acima.';
-  }
-});
-</script>
+  <main>
+    <div class="logo" aria-hidden="true">₽</div>
+    <h1>Meu Pix Leme 3D</h1>
+    <p class="intro">Escolha uma das opções abaixo para copiar os dados e realizar seu pagamento pelo aplicativo do seu banco.</p>
+
+    <section class="item">
+      <p class="label">CHAVE PIX ALEATÓRIA</p>
+      <p class="value">072cca72-a25a-4677-b077-019d58b83b11</p>
+      <button type="button" onclick="copyText('key', this)">COPIAR CHAVE PIX</button>
+    </section>
+
+    <section class="item">
+      <p class="label">PIX COPIA E COLA — PICPAY</p>
+      <p class="value">Copie o código completo e cole na opção Pix Copia e Cola do aplicativo do seu banco.</p>
+      <button class="secondary" type="button" onclick="copyText('code', this)">COPIAR PIX COPIA E COLA</button>
+    </section>
+
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <p class="foot">Confira o nome do destinatário e os dados do pagamento no aplicativo do seu banco antes de confirmar.</p>
+  </main>
+
+  <script>
+    const pixData = {
+      key: "072cca72-a25a-4677-b077-019d58b83b11",
+      code: "00020126360014br.gov.bcb.pix0114+55119641534525204000053039865802BR5918VANESSA ALVES LEME6009Sao Paulo62290525REC6B11D2BCCE9CC92582256363049643"
+    };
+
+    async function copyText(type, button) {
+      const text = pixData[type];
+      const original = button.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand('copy');
+          area.remove();
+          if (!copied) throw new Error('Falha ao copiar');
+        }
+        button.textContent = 'COPIADO!';
+        document.getElementById('status').textContent = 'Copiado! Agora cole no aplicativo do seu banco.';
+        setTimeout(() => button.textContent = original, 2200);
+      } catch (error) {
+        document.getElementById('status').textContent = 'Não foi possível copiar automaticamente. Tente novamente.';
+      }
+    }
+  </script>
 </body>
 </html>
